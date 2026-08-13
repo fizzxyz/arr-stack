@@ -1,0 +1,20 @@
+# ==============================================================================
+# GITIGNORE FOR ARR MEDIA STACK
+# ==============================================================================
+
+# File kredensial dan variabel lokal (SANGAT PENTING untuk keamanan)
+.env
+.env.*
+
+# Folder konfigurasi data kontainer (Database SQLite, cache, session, dll.)
+# Direktori ini berisi file dinamis yang tidak boleh dimasukkan ke Git.
+data/
+
+# Folder media utama (Hasil unduhan film, series, cache torrent)
+media/
+
+# File sampah sistem operasi host
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log

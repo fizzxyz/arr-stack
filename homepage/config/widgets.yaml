@@ -1,0 +1,17 @@
+# ==============================================================================
+# HOMEPAGE HEADER WIDGETS CONFIGURATION
+# ==============================================================================
+
+# 1. Search Bar (Google Search)
+- search:
+    provider: google
+    target: _blank
+    placeholder: "Search..."
+
+# 2. System Resources (CPU, Memory, Disk)
+# Menampilkan status penggunaan resource server Anda di bagian atas dasbor.
+- resources:
+    cpu: true
+    memory: true
+    # Menampilkan free disk space. Mapped ke root container '/' (atau sesuaikan dengan mount disk Anda)
+    disk: /

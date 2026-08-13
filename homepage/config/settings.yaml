@@ -1,0 +1,27 @@
+# ==============================================================================
+# HOMEPAGE GLOBAL SETTINGS
+# ==============================================================================
+
+# Dashboard Title
+title: "Simplified Arr Stack Dashboard"
+
+# Theme settings
+theme: dark
+color: slate
+
+# Simple row-based grid layout for the simplified services.
+layout:
+  Media Server:
+    style: row
+    columns: 2
+  Arr Stack:
+    style: row
+    columns: 3
+  Download Client:
+    style: row
+    columns: 1
+
+# UI Options
+header: true
+shading: true
+useEqualHeights: true

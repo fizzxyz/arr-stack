@@ -1,0 +1,11 @@
+# ==============================================================================
+# HOMEPAGE BOOKMARKS CONFIGURATION
+# ==============================================================================
+
+- Bookmarks:
+  - GitHub:
+      abbr: GH
+      href: https://github.com
+  - DockerHub:
+      abbr: DH
+      href: https://hub.docker.com

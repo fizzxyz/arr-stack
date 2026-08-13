@@ -1,0 +1,76 @@
+# ==============================================================================
+# HOMEPAGE SERVICES CONFIGURATION (RESTORED WIDGETS)
+# ==============================================================================
+
+- Media Server:
+    - Jellyfin:
+        icon: jellyfin.png
+        href: http://localhost:8096
+        description: Media Server Utama
+        widget:
+          type: jellyfin
+          url: http://jellyfin:8096
+          key: "{{HOMEPAGE_VAR_JELLYFIN_KEY}}"
+
+    - Jellyseerr:
+        icon: jellyseerr.png
+        href: http://localhost:5055
+        description: Request Film & Series
+        widget:
+          type: seerr
+          url: http://jellyseerr:5055
+          key: "{{HOMEPAGE_VAR_JELLYSEERR_KEY}}"
+
+- Arr Stack:
+    - Radarr:
+        icon: radarr.png
+        href: http://localhost:7878
+        description: Manajemen Film
+        widget:
+          type: radarr
+          url: http://radarr:7878
+          key: "{{HOMEPAGE_VAR_RADARR_KEY}}"
+
+    - Sonarr:
+        icon: sonarr.png
+        href: http://localhost:8989
+        description: Manajemen TV Series
+        widget:
+          type: sonarr
+          url: http://sonarr:8989
+          key: "{{HOMEPAGE_VAR_SONARR_KEY}}"
+
+    - Prowlarr:
+        icon: prowlarr.png
+        href: http://localhost:9696
+        description: Indexer / Tracker Manager
+        widget:
+          type: prowlarr
+          url: http://prowlarr:9696
+          key: "{{HOMEPAGE_VAR_PROWLARR_KEY}}"
+
+    - Bazarr:
+        icon: bazarr.png
+        href: http://localhost:6767
+        description: Pengunduh Subtitle
+        widget:
+          type: bazarr
+          url: http://bazarr:6767
+          key: "{{HOMEPAGE_VAR_BAZARR_KEY}}"
+
+    - FlareSolverr:
+        icon: flaresolverr.png
+        href: http://localhost:8191
+        description: Cloudflare Bypasser
+        ping: http://flaresolverr:8191
+
+- Download Client:
+    - Transmission:
+        icon: transmission.png
+        href: http://localhost:9091
+        description: Torrent Client
+        widget:
+          type: transmission
+          url: http://transmission:9091
+          username: "{{HOMEPAGE_VAR_TRANSMISSION_USER}}"
+          password: "{{HOMEPAGE_VAR_TRANSMISSION_PASS}}"

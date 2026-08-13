@@ -1,0 +1,12 @@
+/* ==============================================================================
+/* HOMEPAGE CUSTOM CSS
+/* ==============================================================================
+/* File ini digunakan untuk melakukan penyesuaian gaya visual (tampilan kosmetik)
+/* dasbor jika warna bawaan 'slate' kurang sesuai dengan keinginan Anda.
+*/
+
+/* Contoh kustomisasi warna latar belakang dasbor agar bernuansa biru-gelap (dark slate)
+body {
+    background-color: #0f172a !important; /* Slate 900 */
+}
+*/

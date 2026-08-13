@@ -1,0 +1,155 @@
+services:
+  # ============================================================================
+  # DASHBOARD (HOMEPAGE)
+  # ============================================================================
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./homepage/config:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+      - HOMEPAGE_VAR_JELLYFIN_KEY=${JELLYFIN_KEY}
+      - HOMEPAGE_VAR_TRANSMISSION_USER=${TRANSMISSION_USER}
+      - HOMEPAGE_VAR_TRANSMISSION_PASS=${TRANSMISSION_PASS}
+      - HOMEPAGE_VAR_JELLYSEERR_KEY=${JELLYSEERR_KEY}
+      - HOMEPAGE_VAR_RADARR_KEY=${RADARR_KEY}
+      - HOMEPAGE_VAR_SONARR_KEY=${SONARR_KEY}
+      - HOMEPAGE_VAR_PROWLARR_KEY=${PROWLARR_KEY}
+      - HOMEPAGE_VAR_BAZARR_KEY=${BAZARR_KEY}
+    restart: unless-stopped
+
+  # ============================================================================
+  # MEDIA SERVER & STREAMING
+  # ============================================================================
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    ports:
+      - "8096:8096"
+    volumes:
+      - ${BASE_DIR}/jellyfin/config:/config
+      - ${BASE_DIR}/jellyfin/cache:/cache
+      - ${GDRIVE_MOVIES}:/data/movies
+      - ${GDRIVE_TV}:/data/tv
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    restart: unless-stopped
+
+  # ============================================================================
+  # MEDIA DISCOVERY & REQUEST
+  # ============================================================================
+  jellyseerr:
+    image: fallenbagel/jellyseerr:latest
+    container_name: jellyseerr
+    ports:
+      - "5055:5055"
+    volumes:
+      - ${BASE_DIR}/jellyseerr/config:/app/config
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    restart: unless-stopped
+
+  # ============================================================================
+  # MOVIE & TV SERIES MANAGEMENT (ARR STACK)
+  # ============================================================================
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    ports:
+      - "7878:7878"
+    volumes:
+      - ${BASE_DIR}/radarr/config:/config
+      - ${LOCAL_DOWNLOADS}:/data/downloads
+      - ${GDRIVE_MOVIES}:/data/movies
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    restart: unless-stopped
+
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    container_name: sonarr
+    ports:
+      - "8989:8989"
+    volumes:
+      - ${BASE_DIR}/sonarr/config:/config
+      - ${LOCAL_DOWNLOADS}:/data/downloads
+      - ${GDRIVE_TV}:/data/tv
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    restart: unless-stopped
+
+  # ============================================================================
+  # INDEXING, PROXY & SUBTITLES
+  # ============================================================================
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    ports:
+      - "9696:9696"
+    volumes:
+      - ${BASE_DIR}/prowlarr/config:/config
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    restart: unless-stopped
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    ports:
+      - "8191:8191"
+    environment:
+      - TZ=${TZ}
+      - LOG_LEVEL=info
+    restart: unless-stopped
+
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    ports:
+      - "6767:6767"
+    volumes:
+      - ${BASE_DIR}/bazarr/config:/config
+      - ${GDRIVE_MOVIES}:/data/movies
+      - ${GDRIVE_TV}:/data/tv
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    restart: unless-stopped
+
+  # ============================================================================
+  # DOWNLOAD CLIENT
+  # ============================================================================
+  transmission:
+    image: lscr.io/linuxserver/transmission:latest
+    container_name: transmission
+    ports:
+      - "9091:9091"
+      - "51413:51413"
+      - "51413:51413/udp"
+    volumes:
+      - ${BASE_DIR}/transmission/config:/config
+      - ${LOCAL_DOWNLOADS}:/downloads
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+      - USER=${TRANSMISSION_USER}
+      - PASS=${TRANSMISSION_PASS}
+    restart: unless-stopped
